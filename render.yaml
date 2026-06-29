@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: northstar-hub
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_VERSION
+        value: 22.21.0
+      - key: MONGO_URI
+        sync: false
+      - key: USE_MEMORY_DEMO
+        value: false
+      - key: JWT_SECRET
+        sync: false
+      - key: JWT_EXPIRES_IN
+        value: 1d
+      - key: DEFAULT_ADMIN_EMAIL
+        sync: false
+      - key: DEFAULT_ADMIN_PASSWORD
+        sync: false
+      - key: DEFAULT_ADMIN_PHONE
+        sync: false
+      - key: DEFAULT_USER_EMAIL
+        sync: false
+      - key: DEFAULT_USER_PASSWORD
+        sync: false
+      - key: DEFAULT_USER_PHONE
+        sync: false
+      - key: PORT
+        value: 10000

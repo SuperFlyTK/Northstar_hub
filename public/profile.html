@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="profile">
+  <header class="topbar">
+    <div class="site-shell">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark">N</span>
+        <span>Northstar Hub</span>
+      </a>
+      <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="about.html">About</a>
+        <a class="hidden" data-admin-link href="admin.html">Admin</a>
+        <button id="themeToggle" type="button">Dark Mode</button>
+        <button data-logout type="button">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-shell content-block">
+    <section class="panel">
+      <div class="section-title">
+        <div>
+          <p class="subtle">Account center</p>
+          <h1>Profile and preferences</h1>
+        </div>
+      </div>
+      <form id="profileForm" class="form-card" style="padding:0; background:transparent; box-shadow:none; border:0;" novalidate>
+        <div class="form-error hidden"></div>
+        <div class="form-grid two">
+          <label>
+            Full name
+            <input name="fullName" type="text" minlength="3" required>
+          </label>
+          <label>
+            Username
+            <input name="username" type="text" minlength="3" required>
+          </label>
+        </div>
+        <div class="form-grid two">
+          <label>
+            Email
+            <input name="email" type="email" disabled>
+          </label>
+          <label>
+            Phone
+            <input name="phone" type="tel" pattern="^\+?[0-9]{10,15}$" required>
+          </label>
+        </div>
+        <div class="form-grid">
+          <label>
+            Theme preference
+            <select name="themePreference" required>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+              <option value="system">System</option>
+            </select>
+          </label>
+        </div>
+        <div class="stack-row">
+          <button class="primary-btn" type="submit">Save profile</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="flash" class="flash hidden"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="admin">
+  <header class="topbar">
+    <div class="site-shell">
+      <a class="brand" href="admin.html">
+        <span class="brand-mark">N</span>
+        <span>Northstar Hub</span>
+      </a>
+      <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="admin.html">Admin</a>
+        <button id="themeToggle" type="button">Dark Mode</button>
+        <button data-logout type="button">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-shell content-block">
+    <section class="section-title">
+      <div>
+        <p class="subtle">Administrative overview</p>
+        <h1>System summary for <span data-user-full-name></span></h1>
+      </div>
+    </section>
+
+    <section id="adminStats" class="stats-grid"></section>
+
+    <section class="admin-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top:18px;">
+      <article class="table-card">
+        <div class="section-title">
+          <div>
+            <p class="subtle">Latest accounts</p>
+            <h2>Recent users</h2>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Created</th>
+            </tr>
+          </thead>
+          <tbody id="recentUsers"></tbody>
+        </table>
+      </article>
+
+      <article class="table-card">
+        <div class="section-title">
+          <div>
+            <p class="subtle">Latest activity</p>
+            <h2>Recent tasks</h2>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th>Project</th>
+              <th>Owner</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="recentTasks"></tbody>
+        </table>
+      </article>
+    </section>
+  </main>
+
+  <div id="flash" class="flash hidden"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

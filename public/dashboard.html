@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="dashboard">
+  <header class="topbar">
+    <div class="site-shell">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark">N</span>
+        <span>Northstar Hub</span>
+      </a>
+      <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="profile.html">Profile</a>
+        <a href="about.html">About</a>
+        <a class="hidden" data-admin-link href="admin.html">Admin</a>
+        <button id="themeToggle" type="button">Dark Mode</button>
+        <button data-logout type="button">Logout</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="site-shell content-block">
+    <section class="section-title">
+      <div>
+        <p class="subtle">Your workspace</p>
+        <h1>Welcome, <span data-user-full-name></span></h1>
+      </div>
+      <p class="subtle" data-user-role></p>
+    </section>
+
+    <section class="stats-grid">
+      <article class="stat-card">
+        <span>Total matching tasks</span>
+        <strong id="statTotal">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Open tasks on screen</span>
+        <strong id="statActive">0</strong>
+      </article>
+      <article class="stat-card">
+        <span>Completed on screen</span>
+        <strong id="statDone">0</strong>
+      </article>
+    </section>
+
+    <section class="dashboard-grid">
+      <div class="stack">
+        <article class="panel">
+          <div class="section-title">
+            <div>
+              <p class="subtle">Project planning</p>
+              <h2>Projects</h2>
+            </div>
+          </div>
+          <form id="projectForm" novalidate>
+            <div class="form-error hidden"></div>
+            <div class="form-grid two">
+              <label>
+                Project name
+                <input name="name" type="text" minlength="3" required>
+              </label>
+              <label>
+                Category
+                <input name="category" type="text" minlength="3" required>
+              </label>
+            </div>
+            <div class="form-grid two">
+              <label>
+                Color
+                <input name="color" type="color" value="#2563eb" required>
+              </label>
+              <label>
+                Status
+                <select name="status" required>
+                  <option value="planning">Planning</option>
+                  <option value="active">Active</option>
+                  <option value="completed">Completed</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-grid">
+              <label>
+                Description
+                <textarea name="description" minlength="10" required></textarea>
+              </label>
+            </div>
+            <button class="secondary-btn" type="submit">Create project</button>
+          </form>
+          <div id="projectList" class="project-list" style="margin-top:18px;"></div>
+        </article>
+      </div>
+
+      <div class="stack">
+        <article class="panel">
+          <div class="section-title">
+            <div>
+              <p class="subtle">Daily execution</p>
+              <h2>Create task</h2>
+            </div>
+          </div>
+          <form id="taskForm" novalidate>
+            <div class="form-error hidden"></div>
+            <div class="form-grid">
+              <label>
+                Task title
+                <input name="title" type="text" minlength="3" required>
+              </label>
+              <label>
+                Description
+                <textarea name="description" minlength="10" required></textarea>
+              </label>
+            </div>
+            <div class="form-grid two">
+              <label>
+                Due date
+                <input name="dueDate" type="date" required>
+              </label>
+              <label>
+                Estimated hours
+                <input name="estimatedHours" type="number" min="1" max="100" value="1" required>
+              </label>
+            </div>
+            <div class="form-grid two">
+              <label>
+                Status
+                <select name="status" required>
+                  <option value="pending">Pending</option>
+                  <option value="in_progress">In progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+              <label>
+                Priority
+                <select name="priority" required>
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+            </div>
+            <div class="form-grid">
+              <label>
+                Project
+                <select id="taskProject" name="project" required></select>
+              </label>
+            </div>
+            <button class="primary-btn" type="submit">Add task</button>
+          </form>
+        </article>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <div>
+          <p class="subtle">Search and organize</p>
+          <h2>Task workspace</h2>
+        </div>
+      </div>
+      <div class="toolbar">
+        <input id="filterSearch" type="search" placeholder="Search by keyword">
+        <select id="filterStatus">
+          <option value="">All statuses</option>
+          <option value="pending">Pending</option>
+          <option value="in_progress">In progress</option>
+          <option value="done">Done</option>
+        </select>
+        <select id="filterPriority">
+          <option value="">All priorities</option>
+          <option value="low">Low</option>
+          <option value="medium">Medium</option>
+          <option value="high">High</option>
+        </select>
+        <select id="filterProject"></select>
+        <select id="filterLimit">
+          <option value="3">3 per page</option>
+          <option value="6" selected>6 per page</option>
+          <option value="9">9 per page</option>
+        </select>
+      </div>
+      <div class="stack-row" style="margin-bottom:18px;">
+        <button id="resetFilters" class="ghost-btn" type="button">Reset filters</button>
+      </div>
+      <div id="taskList" class="task-list"></div>
+      <div class="pager" style="margin-top:18px;">
+        <button id="prevPage" class="ghost-btn" type="button">Previous</button>
+        <strong id="pageInfo">Page 1 of 1</strong>
+        <button id="nextPage" class="ghost-btn" type="button">Next</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="editModal" class="modal hidden">
+    <div class="modal-card">
+      <div class="section-title">
+        <div>
+          <p class="subtle">Update task</p>
+          <h2>Edit selected item</h2>
+        </div>
+      </div>
+      <form id="editTaskForm" novalidate>
+        <div class="form-error hidden"></div>
+        <div class="form-grid">
+          <label>
+            Task title
+            <input name="title" type="text" minlength="3" required>
+          </label>
+          <label>
+            Description
+            <textarea name="description" minlength="10" required></textarea>
+          </label>
+        </div>
+        <div class="form-grid two">
+          <label>
+            Due date
+            <input name="dueDate" type="date" required>
+          </label>
+          <label>
+            Estimated hours
+            <input name="estimatedHours" type="number" min="1" max="100" required>
+          </label>
+        </div>
+        <div class="form-grid two">
+          <label>
+            Status
+            <select name="status" required>
+              <option value="pending">Pending</option>
+              <option value="in_progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <label>
+            Priority
+            <select name="priority" required>
+              <option value="low">Low</option>
+              <option value="medium">Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-grid">
+          <label>
+            Project
+            <select id="editTaskProject" name="project" required></select>
+          </label>
+        </div>
+        <div class="modal-actions">
+          <button class="ghost-btn" type="button" data-close-modal>Cancel</button>
+          <button class="primary-btn" type="submit">Save changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="flash" class="flash hidden"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

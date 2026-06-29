@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="login">
+  <header class="topbar">
+    <div class="site-shell">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">N</span>
+        <span>Northstar Hub</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="register.html">Register</a>
+        <button id="themeToggle" type="button">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrap site-shell">
+    <form id="loginForm" class="form-card" novalidate>
+      <p class="subtle">Welcome back</p>
+      <h1>Open your workspace</h1>
+      <div class="form-error hidden"></div>
+      <div class="form-grid">
+        <label>
+          Email or username
+          <input name="identifier" type="text" minlength="3" required>
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" minlength="8" required>
+        </label>
+      </div>
+      <div class="stack-row">
+        <button class="primary-btn" type="submit">Log in</button>
+        <a class="ghost-btn" href="register.html">Need an account</a>
+      </div>
+    </form>
+  </main>
+
+  <div id="flash" class="flash hidden"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Account</title>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-page="register">
+  <header class="topbar">
+    <div class="site-shell">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">N</span>
+        <span>Northstar Hub</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="login.html">Login</a>
+        <button id="themeToggle" type="button">Dark Mode</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrap site-shell">
+    <form id="registerForm" class="form-card" novalidate>
+      <p class="subtle">Sign up</p>
+      <h1>Create your personal workspace</h1>
+      <div class="form-error hidden"></div>
+      <div class="form-grid two">
+        <label>
+          Full name
+          <input name="fullName" type="text" minlength="3" required>
+        </label>
+        <label>
+          Username
+          <input name="username" type="text" minlength="3" required>
+        </label>
+      </div>
+      <div class="form-grid two">
+        <label>
+          Email
+          <input name="email" type="email" required>
+        </label>
+        <label>
+          Phone
+          <input name="phone" type="tel" pattern="^\+?[0-9]{10,15}$" required>
+        </label>
+      </div>
+      <div class="form-grid">
+        <label>
+          Password
+          <input
+            name="password"
+            type="password"
+            minlength="8"
+            required
+            aria-describedby="passwordHelp"
+          >
+        </label>
+        <p id="passwordHelp" class="subtle">
+          Use at least 8 characters with uppercase, lowercase, number, and special character.
+        </p>
+      </div>
+      <div class="stack-row">
+        <button class="primary-btn" type="submit">Create account</button>
+        <a class="ghost-btn" href="login.html">Already registered</a>
+      </div>
+    </form>
+  </main>
+
+  <div id="flash" class="flash hidden"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>
